@@ -247,3 +247,16 @@ npm run dev  # Vite dev server with HMR
 7. Set up monitoring for metrics
 
 
+
+
+## Architecture diagram
+
+```mermaid
+flowchart LR
+  Browser[React routes and forms] --> Auth[JWT authentication and refresh cookie]
+  Auth --> Guard[Express validation and authorization middleware]
+  Guard --> Scope[Role and ownership-scoped queries]
+  Scope --> Mongo[(MongoDB models)]
+  Guard --> Audit[Structured audit and denial metrics]
+  Admin[Admin panel] --> Guard
+```
